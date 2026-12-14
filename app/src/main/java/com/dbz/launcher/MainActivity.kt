@@ -1,4 +1,3 @@
-
 package com.dbz.launcher
 
 import android.app.Activity
@@ -24,7 +23,7 @@ class MainActivity : Activity() {
         mainLayout.setPadding(24, 40, 24, 24)
 
         val titulo = TextView(this)
-        titulo.text = "⚡ DBZ LAUNCHER ⚡"
+        titulo.text = "DBZ LAUNCHER"
         titulo.textSize = 28f
         titulo.setTextColor(Color.parseColor("#FF6D00"))
         titulo.gravity = Gravity.CENTER
@@ -35,13 +34,4 @@ class MainActivity : Activity() {
         grid.columnCount = 4
         grid.useDefaultMargins = true
 
-        // Buscar todas las apps instaladas
-        val intentApps = Intent(Intent.ACTION_MAIN, null)
-        intentApps.addCategory(Intent.CATEGORY_LAUNCHER)
-        val apps = packageManager.queryIntentActivities(intentApps, 0)
-        apps.sortBy { it.loadLabel(packageManager).toString().lowercase() }
-
-        for (app in apps) {
-            val item = LinearLayout(this)
-            item.orientation = LinearLayout.VERTICAL
-            item.gravity = Gravity.CENTER
+        val intentApps = Intent(Intent.ACTION_MAIN, null
