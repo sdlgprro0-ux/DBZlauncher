@@ -34,4 +34,52 @@ class MainActivity : Activity() {
         grid.columnCount = 4
         grid.useDefaultMargins = true
 
-        val intentApps = Intent(Intent.ACTION_MAIN, null
+        val intentApps = Intent()
+        intentApps.action = Intent.ACTION_MAIN
+        intentApps.addCategory(Intent.CATEGORY_LAUNCHER)
+        val apps = packageManager.queryIntentActivities(intentApps, 0)
+
+        for (app in apps) {
+            val item = LinearLayout(this)
+            item.orientation = LinearLayout.VERTICAL
+            item.gravity = Gravity.CENTER
+            item.setPadding(12, 12, 12, 24)
+
+            val icono = ImageView(this)
+            icono.setImageDrawable(app.loadIcon(packageManager))
+            val paramsIcono = LinearLayout.LayoutParams(140, 140)
+            icono.layoutParams = paramsIcono
+
+            val nombre = TextView(this)
+            nombre.text = app.loadLabel(packageManager).toString()
+            nombre.setTextColor(Color.WHITE)
+            nombre.textSize = 12f
+            nombre.gravity = Gravity.CENTER
+            nombre.maxLines = 2
+
+            item.addView(icono)
+            item.addView(nombre)
+
+            item.setOnClickListener {
+                try {
+                    val launch = packageManager.getLaunchIntentForPackage(app.activityInfo.packageName)
+                    startActivity(launch)
+                } catch (e: Exception) {
+                    Toast.makeText(this, "No se pudo abrir", Toast.LENGTH_SHORT).show()
+                }
+            }
+
+            val params = GridLayout.LayoutParams()
+            params.width = 0
+            params.height = GridLayout.LayoutParams.WRAP_CONTENT
+            params.columnSpec = GridLayout.spec(GridLayout.UNDEFINED, 1f)
+            item.layoutParams = params
+
+            grid.addView(item)
+        }
+
+        mainLayout.addView(grid)
+        scroll.addView(mainLayout)
+        setContentView(scroll)
+    }
+}
